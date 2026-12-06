@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Word Echo is a 90-second last-letter chain game with a safe-letter Echo twist."
+    />
+    <title>Word Echo</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="site-header">
+        <div class="brand-block">
+          <p class="eyebrow">A last-letter chain game</p>
+          <h1>Word Echo</h1>
+          <p class="tagline">Chain the last letter. Carry the echo.</p>
+        </div>
+        <div class="best-chip" aria-label="Best score">
+          <span>Best</span>
+          <strong id="best-top">0</strong>
+        </div>
+      </header>
+
+      <section id="hud" class="hud" aria-label="Round statistics" hidden>
+        <div class="hud-stat">
+          <span class="hud-label">Score</span>
+          <strong id="hud-score">0</strong>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">Chain</span>
+          <strong id="hud-chain">1/10</strong>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">Time</span>
+          <strong id="hud-time">1:30</strong>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">Strikes</span>
+          <strong id="hud-strikes">0/3</strong>
+        </div>
+        <div class="hud-stat hud-best">
+          <span class="hud-label">Best</span>
+          <strong id="hud-best">0</strong>
+        </div>
+      </section>
+
+      <main>
+        <section id="screen-start" class="screen start-screen" aria-labelledby="start-heading">
+          <div class="start-copy">
+            <p class="kicker">Ninety seconds. One living chain.</p>
+            <h2 id="start-heading">Make every word echo.</h2>
+            <p class="lead">
+              Start with a word. Match its last letter. Then weave in the Echo Letter hidden
+              inside that same word. Keep the chain alive.
+            </p>
+            <button id="start-btn" class="button button-primary button-large" type="button">
+              Start round
+            </button>
+            <p class="key-note">Press Space or click Start round.</p>
+          </div>
+
+          <section class="how-to" aria-labelledby="how-to-heading">
+            <div class="panel-heading">
+              <p class="eyebrow">How to play</p>
+              <h2 id="how-to-heading">Build a 10-word chain</h2>
+            </div>
+            <ol class="rules-list">
+              <li>
+                <strong>Match the Chain Letter.</strong> Your word begins with the last letter
+                of the previous word.
+              </li>
+              <li>
+                <strong>Include the Echo Letter.</strong> It is the first safe letter still
+                present in the previous word, using the priority shown below.
+              </li>
+              <li>
+                <strong>Reach 10 words total.</strong> The start word plus 9 accepted words
+                completes the chain.
+              </li>
+              <li>
+                <strong>Keep it clean.</strong> Words must be 3–8 letters and appear in the
+                built-in list. Repeats do not count.
+              </li>
+              <li>
+                <strong>Mind the clock.</strong> A wrong word adds a strike and removes 5
+                seconds. Three strikes end the round.
+              </li>
+            </ol>
+            <div class="safe-strip" aria-label="Safe Echo Letter priority">
+              <span>Safe Echo priority</span>
+              <strong>A E I O U S T R N L</strong>
+            </div>
+            <p class="hint-note">
+              Stuck? Up to 2 hints cost 20 points each. If no word fits, the hint re-draws
+              the Echo Letter to the next safe letter in the previous word.
+            </p>
+          </section>
+        </section>
+
+        <section id="screen-play" class="screen play-screen" aria-labelledby="play-heading" hidden>
+          <h2 id="play-heading" class="sr-only">Play the chain</h2>
+          <div class="prompt-card">
+            <p class="eyebrow">Your next link</p>
+            <div class="letter-pair">
+              <div class="letter-unit">
+                <span class="letter-label">Chain Letter</span>
+                <strong id="chain-letter" class="mega-letter">N</strong>
+                <span class="letter-help">start here</span>
+              </div>
+              <div class="letter-divider" aria-hidden="true">+</div>
+              <div class="letter-unit echo-unit">
+                <span class="letter-label">Echo Letter</span>
+                <strong id="echo-letter" class="mega-letter">A</strong>
+                <span class="letter-help">include it</span>
+              </div>
+            </div>
+            <p id="prompt-rule" class="prompt-rule">Start with N and include A.</p>
+            <p id="previous-word" class="previous-word">Previous word: LANTERN</p>
+          </div>
+
+          <div class="play-body">
+            <section class="play-area" aria-labelledby="entry-heading">
+              <h2 id="entry-heading" class="sr-only">Enter your word</h2>
+              <form id="word-form" class="word-form" novalidate>
+                <label class="sr-only" for="word-input">Your word</label>
+                <input
+                  id="word-input"
+                  class="word-input"
+                  type="text"
+                  inputmode="text"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  maxlength="8"
+                  placeholder="TYPE A WORD"
+                  aria-describedby="feedback prompt-rule"
+                />
+                <div class="action-row">
+                  <button id="submit-btn" class="button button-primary" type="submit">
+                    Submit
+                  </button>
+                  <button id="hint-btn" class="button button-secondary" type="button">
+                    Hint (−20)
+                  </button>
+                  <button id="pause-btn" class="button button-ghost" type="button">Pause</button>
+                </div>
+              </form>
+              <p id="feedback" class="feedback" role="status" aria-live="polite">
+                Type a word, then press Enter.
+              </p>
+            </section>
+
+            <section class="history-panel" aria-labelledby="history-heading">
+              <div class="panel-heading compact">
+                <p class="eyebrow">Echo trail</p>
+                <h2 id="history-heading">Chain history</h2>
+              </div>
+              <ol id="chain-history" class="chain-history"></ol>
+            </section>
+          </div>
+        </section>
+
+        <section id="screen-paused" class="screen center-screen" aria-labelledby="paused-heading" hidden>
+          <p class="kicker">Take a breath</p>
+          <h2 id="paused-heading">Round paused</h2>
+          <p class="lead">The chain and timer are frozen. Resume when you are ready.</p>
+          <div class="center-actions">
+            <button id="resume-btn" class="button button-primary button-large" type="button">
+              Resume round
+            </button>
+            <button id="pause-new-game-btn" class="button button-ghost" type="button">
+              New Game
+            </button>
+          </div>
+          <p class="key-note">Press Esc or P to resume.</p>
+        </section>
+
+        <section id="screen-end" class="screen center-screen end-screen" aria-labelledby="end-title" hidden>
+          <p id="end-kicker" class="kicker">Round over</p>
+          <h2 id="end-title">Chain complete!</h2>
+          <p id="end-reason" class="lead">Ten words. One unbroken echo.</p>
+
+          <div class="end-stats">
+            <div>
+              <span>Final score</span>
+              <strong id="end-score">0</strong>
+            </div>
+            <div>
+              <span>Chain</span>
+              <strong id="end-chain">10/10</strong>
+            </div>
+            <div>
+              <span>Best</span>
+              <strong id="end-best">0</strong>
+            </div>
+          </div>
+          <p id="end-detail" class="end-detail">Every link carried the echo.</p>
+          <div class="center-actions">
+            <button id="restart-btn" class="button button-primary button-large" type="button">
+              New Game
+            </button>
+          </div>
+          <p class="key-note">Press Space or click New Game.</p>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Word Echo · 2,091 words in the built-in list · no network, no account, just the chain.</p>
+      </footer>
+
+      <div id="status" class="sr-only" aria-live="polite"></div>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
