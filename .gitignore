@@ -1,0 +1,3 @@
+# Local dossier output from `MAKEFUN_OUTPUT_DIR=out node main.ts` — the grader
+# writes its own /output, so this never goes into the entry.
+out/
